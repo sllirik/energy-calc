@@ -25,7 +25,8 @@ h1{font-size:22px;margin:8px 0 2px;font-weight:600}
 .meter{background:var(--disp);color:var(--dispfg);border-radius:14px;padding:18px 16px;margin-bottom:14px}
 .meter .big{font:600 clamp(34px,10vw,52px)/1 ui-monospace,Menlo,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .meter .big small{font-size:.5em;opacity:.7;margin-left:6px}
-.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.row3{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:480px){.row3{grid-template-columns:repeat(2,1fr)}}
 .row3 div{border-top:1px solid #ffffff26;padding-top:8px}
 .row3 b{display:block;font:500 17px ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .row3 span{font-size:12px;opacity:.7}
@@ -69,6 +70,7 @@ button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight
 <section class="meter" aria-live="polite">
   <div class="big"><span id="total">0,00</span><small>₽</small></div>
   <div class="row3">
+    <div><b id="power">0,00</b><span>кВт суммарная мощность</span></div>
     <div><b id="kwh">0</b><span>кВт·ч за период</span></div>
     <div><b id="perday">0,00</b><span>₽ в сутки</span></div>
     <div><b id="avg">0,00</b><span>₽ средняя за кВт·ч</span></div>
@@ -147,8 +149,9 @@ function cost(k){
 function kwhOf(it){return it.kw*it.h*it.q*(it.duty/100)*tariff.days}
 
 function render(){
-  var tot=0;items.forEach(function(it){it.m=kwhOf(it);tot+=it.m});
+  var tot=0,power=0;items.forEach(function(it){it.m=kwhOf(it);tot+=it.m;power+=it.kw*it.q*(it.duty/100)});
   var c=cost(tot);
+  $("power").textContent=f(power,2);
   $("total").textContent=f(c.sum,2);
   $("kwh").textContent=f(tot,1);
   $("perday").textContent=f(c.sum/Math.max(1,tariff.days),2);
