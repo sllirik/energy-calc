@@ -1,5 +1,34 @@
-var C="lnr-meter-v1";
-var F=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
-self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F)}).then(function(){return self.skipWaiting()}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(r){return r||fetch(e.request).catch(function(){return caches.match("index.html")})}))});
+"use strict";
+const CACHE = "lnr-meter-v2";
+const ASSETS = ["./", "index.html", "arcade.css", "app.js", "manifest.webmanifest",
+  "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const SCOPE = self.registration.scope;
+const known = new Set(ASSETS.map(path => new URL(path, SCOPE).pathname));
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(key => key.startsWith("lnr-meter-") && key !== CACHE)
+    .map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== "GET" || !url.href.startsWith(SCOPE) || !known.has(url.pathname)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const fresh = await fetch(event.request);
+      if (fresh.ok) {
+        try { await cache.put(url.origin + url.pathname, fresh.clone()); } catch {}
+        return fresh;
+      }
+      return (await cache.match(url.origin + url.pathname)) || fresh;
+    } catch (error) {
+      const cached = await cache.match(url.origin + url.pathname);
+      if (cached) return cached;
+      if (event.request.mode === "navigate") return (await cache.match(new URL("./",SCOPE))) || Response.error();
+      return Response.error();
+    }
+  })());
+});

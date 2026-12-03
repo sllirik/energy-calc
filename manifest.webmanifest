@@ -1,1 +1,28 @@
-{"name":"Счётчик электроэнергии ЛНР","short_name":"Свет ЛНР","start_url":"./","scope":"./","display":"standalone","background_color":"#1b2420","theme_color":"#1b2420","lang":"ru","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+  "name": "Energy Calc 8-bit · Счётчик электроэнергии",
+  "short_name": "Energy Calc",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161022",
+  "theme_color": "#161022",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
