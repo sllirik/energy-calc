@@ -1,6 +1,6 @@
 "use strict";
-const CACHE = "lnr-meter-v2";
-const ASSETS = ["./", "index.html", "arcade.css", "app.js", "manifest.webmanifest",
+const CACHE = "lnr-meter-v3";
+const ASSETS = ["./", "index.html", "arcade.css", "powerworks.webp", "app.js", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const SCOPE = self.registration.scope;
 const known = new Set(ASSETS.map(path => new URL(path, SCOPE).pathname));

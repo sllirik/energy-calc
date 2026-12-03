@@ -1,11 +1,11 @@
 {
-  "name": "Energy Calc 8-bit · Счётчик электроэнергии",
+  "name": "Energy Calc · Счётчик электроэнергии",
   "short_name": "Energy Calc",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#161022",
-  "theme_color": "#161022",
+  "background_color": "#121c27",
+  "theme_color": "#121c27",
   "lang": "ru",
   "icons": [
     {

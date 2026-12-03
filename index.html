@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#161022">
+  <meta name="theme-color" content="#121c27">
   <meta name="description" content="Рассчитайте расход электроэнергии, нагрузку и ориентировочную стоимость.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -11,38 +11,37 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="arcade.css">
-  <title>Energy Calc 8-bit · Калькулятор электроэнергии</title>
+  <title>Energy Calc · Калькулятор электроэнергии</title>
   <script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#device">К расчёту</a>
-<main class="shell">
+<main class="shell" id="top">
   <header class="masthead">
-    <div class="brand"><svg class="logo" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#f3edc6" d="M8 1h5v2h-2v2H9v2h4v2h-2v2H9v2H7v2H4v-2h1v-2h1V9H3V7h1V5h2V3h2z"/></svg> ENERGY<span>CALC</span></div>
-    <div class="version"><i aria-hidden="true"></i> 8-BIT EDITION</div>
+    <a class="brand" href="#top">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#92a9ba" d="M10 2h12v3h5v5h3v12h-3v5h-5v3H10v-3H5v-5H2V10h3V5h5z"/>
+        <path fill="#253746" d="M10 5h12v3h4v4h2v8h-2v4h-4v3H10v-3H6v-4H4v-8h2V8h4z"/>
+        <path fill="#8fea9c" d="M16 7h6v3h-3v3h-3v2h6v3h-3v3h-3v3h-5v-3h2v-3H9v-3h3v-4h4z"/>
+      </svg>
+      <span>ENERGY<strong> CALC</strong><small>МОНИТОР ЭНЕРГИИ</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы калькулятора">
+      <a href="#summary">Расчёт</a><a href="#device">Приборы</a><a href="#tariff">Тариф</a>
+    </nav>
+    <div class="version"><i aria-hidden="true"></i> ЛОКАЛЬНЫЙ РАСЧЁТ</div>
   </header>
 
   <section class="console" aria-labelledby="hero">
-    <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">▰</span> ДОМАШНИЙ ЭНЕРГОМОНИТОР</p>
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true"></span> КАЛЬКУЛЯТОР ПОТРЕБЛЕНИЯ</p>
       <h1 id="hero">Счётчик<br>электроэнергии</h1>
-      <p>Добавь приборы и узнай, сколько энергии они потребляют и во сколько это обходится.</p>
-    </div>
-    <div class="gamepad" aria-hidden="true">
-      <svg viewBox="0 0 180 100" shape-rendering="crispEdges">
-        <path fill="#0c0812" d="M14 25h10V15h132v10h10v10h9v50h-9v10h-38V85H52v10H14V85H5V35h9z"/>
-        <path fill="#d4bdf7" d="M14 24h10V14h132v10h10v10h4v47h-9v10h-30V81H49v10H19V81h-9V34h4z"/>
-        <path fill="#9b80cb" d="M10 72h9v9h30V71h82v10h30v-9h9v9h-9v10h-30V81H49v10H19V81h-9z"/>
-        <path fill="#21172d" d="M31 35h13v13h13v13H44v13H31V61H18V48h13z"/>
-        <path fill="#423653" d="M34 38h7v13h13v7H41v13h-7V58H21v-7h13z"/>
-        <path fill="#8245c2" d="M77 56h9v6h-9zm17 0h9v6h-9z"/>
-        <path fill="#7b1839" d="M115 48h14v14h-14zm24-10h14v14h-14z"/>
-        <path fill="#f45f84" d="M115 45h14v14h-14zm24-10h14v14h-14z"/>
-        <path fill="#f9d854" d="M85 28h10v5H85z"/>
-      </svg>
+      <p>Посчитай нагрузку, расход и стоимость электричества по своим приборам и тарифу.</p>
+      <a class="primary hero-cta" href="#device">Начать расчёт</a>
     </div>
   </section>
 
-  <section class="meter" aria-label="Сводка расчёта">
+  <section class="meter" id="summary" aria-label="Сводка расчёта">
     <div class="meter-grid">
       <div class="meter-primary">
         <p class="screen-label">СТОИМОСТЬ ЗА <span id="period-label">30 ДН.</span></p>
@@ -61,7 +60,7 @@
   <div class="deck">
     <div class="stack">
       <section class="panel" id="device" aria-labelledby="device-title">
-        <h2 id="device-title"><span class="tag">A</span> <span id="form-title">Добавить прибор</span></h2>
+        <h2 id="device-title"><span class="tag" aria-hidden="true">＋</span> <span id="form-title">Добавить прибор</span></h2>
         <form id="form">
           <div class="fields">
             <label class="wide">Название<input id="name" maxlength="80" placeholder="Например, конвектор"></label>
@@ -78,7 +77,7 @@
       </section>
 
       <section class="panel" aria-labelledby="list-title">
-        <h2 id="list-title"><span class="tag">B</span> Приборы <span class="count" id="item-count">0</span></h2>
+        <h2 id="list-title"><span class="tag" aria-hidden="true">▤</span> Приборы <span class="count" id="item-count">0</span></h2>
         <div id="list"></div>
         <div id="insight" class="insight" hidden></div>
         <div class="buttons"><button id="demo" type="button">Загрузить пример</button><button id="clear" type="button" disabled>Очистить список</button></div>
@@ -86,8 +85,8 @@
     </div>
 
     <div class="stack">
-      <section class="panel" aria-labelledby="tariff-title">
-        <h2 id="tariff-title"><span class="tag amber">▦</span> Период и тариф</h2>
+      <section class="panel" id="tariff" aria-labelledby="tariff-title">
+        <h2 id="tariff-title"><span class="tag copper" aria-hidden="true">▦</span> Период и тариф</h2>
         <div class="fields">
           <label>Дней в периоде<input id="days" type="number" inputmode="numeric" min="1" max="366" value="30" step="1" required></label>
           <label>Шаблон тарифа<select id="preset"><option value="new">ЛНР: с 01.10.2026</option><option value="old">ЛНР: до 01.10.2026</option><option value="custom">Свой тариф</option></select></label>
@@ -104,14 +103,14 @@
       </section>
 
       <section class="panel" aria-labelledby="bill-title">
-        <h2 id="bill-title"><span class="tag amber">₽</span> Из чего сумма</h2>
+        <h2 id="bill-title"><span class="tag copper" aria-hidden="true">₽</span> Из чего сумма</h2>
         <div class="bar" id="bar" aria-hidden="true"></div>
         <div id="tiers"></div>
         <p class="hint">Цена каждого диапазона применяется только к попавшим в него кВт·ч. Это оценка, а не сумма квитанции.</p>
       </section>
 
       <section class="panel save-panel" aria-labelledby="save-title">
-        <h2 id="save-title"><span class="tag">▣</span> Сохранение</h2>
+        <h2 id="save-title"><span class="tag" aria-hidden="true">▣</span> Сохранение</h2>
         <p class="hint">Приборы и тариф остаются в этом браузере. Для переноса на другое устройство скачай копию.</p>
         <div class="buttons"><button id="export" type="button">Скачать копию</button><button id="import" type="button">Загрузить копию</button></div>
         <input id="backup" type="file" accept=".json,application/json" hidden>
@@ -119,7 +118,7 @@
       </section>
     </div>
   </div>
-  <footer><span>ENERGY CALC · 8-BIT</span><span>кВт — мощность · кВт·ч — энергия</span></footer>
+  <footer><span>ENERGY CALC · УЧЁТ ЭНЕРГИИ</span><span>кВт — мощность · кВт·ч — энергия</span></footer>
 </main>
 </body>
 </html>
